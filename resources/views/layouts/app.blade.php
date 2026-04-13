@@ -11,10 +11,18 @@
     <nav>
         <a href="{{ route('recipes.index') }}">All Recipes</a>
         <a href="{{ route('recipes.create') }}">Create Recipe</a>
+        <a href="{{ route('demo.login') }}">Demo Login</a>
+        <a href="{{ route('demo.logout') }}">Demo Logout</a>
     </nav>
+
     @if(session('success'))
-    <div>{{ session('success') }}</div>
+    <div class="alert alert-success">{{ session('success') }}</div>
     @endif
+
+    @if(session('error'))
+    <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
+
     @yield('content')
 
 </body>
